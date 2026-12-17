@@ -59,11 +59,9 @@
       const buttons = document.querySelectorAll('.valve-btn[data-valve]');
       buttons.forEach((btn) => {
         const id = btn.getAttribute('data-valve');
-        if (this.activeValves[id]) {
-          btn.classList.add('active');
-        } else {
-          btn.classList.remove('active');
-        }
+        const active = !!this.activeValves[id];
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
     }
 
