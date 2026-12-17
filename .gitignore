@@ -1,0 +1,21 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*.bak
+.vscode/
+.idea/
+
+# Environment & Secrets
+.env
+.env.*
+
+# Dependencies & Build/Test Artifacts
+node_modules/
+coverage/
+.cache/
+dist/
+build/
+
