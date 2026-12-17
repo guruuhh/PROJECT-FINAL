@@ -75,6 +75,12 @@ assert.strictEqual(l2.hazardMode, 'vents');
 assert.strictEqual(l3.hazardMode, 'leviathan');
 assert.strictEqual(l4.hazardMode, 'combined');
 assert(l4.trayTarget > l3.trayTarget && l3.trayTarget > l2.trayTarget && l2.trayTarget > l1.trayTarget, 'Tray targets should scale across all 4 levels');
+for (const [index, level] of Nautilus.Levels.all().entries()) {
+  assert.strictEqual(level.id, index + 1, 'Sector IDs should be contiguous and one-based');
+  assert(level.safeMin < level.safeMax, `Sector ${level.id} must have an ordered safe band`);
+  assert(level.trayTarget > 0 && level.trayDuration > 0, `Sector ${level.id} must have a valid tray target and duration`);
+  assert(level.intakeRate > 0 && level.ventRate > 0, `Sector ${level.id} must have positive valve rates`);
+}
 
 // 2. Verify Simulation & Tray Completion on Level 1
 Nautilus.Simulation.reset(l1);
