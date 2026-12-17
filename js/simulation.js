@@ -102,7 +102,7 @@
     update(dt, engine) {
       const s = this.state;
       const lvl = this.levelDef;
-      if (!lvl) return;
+      if (!lvl || !Number.isFinite(dt) || dt <= 0) return;
 
       s.totalTime += dt;
       s.alphaThermal = Math.max(0, s.alphaThermal - dt * 0.9);

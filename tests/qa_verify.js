@@ -81,6 +81,10 @@ Nautilus.Simulation.reset(l1);
 Nautilus.Trays.reset(l1);
 completedCalled = false;
 failedReason = null;
+const initialSimulationTime = Nautilus.Simulation.state.totalTime;
+Nautilus.Simulation.update(NaN, mockEngine);
+Nautilus.Simulation.update(-1, mockEngine);
+assert.strictEqual(Nautilus.Simulation.state.totalTime, initialSimulationTime, 'Invalid time steps must not change simulation state');
 
 for (let i = 0; i < 400; i++) {
   // Keep pressure centered around 55 BAR
