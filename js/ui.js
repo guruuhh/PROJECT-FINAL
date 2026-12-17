@@ -14,6 +14,7 @@
       this.screens = {};
       this.modals = {};
       this.pauseReturnFocus = null;
+      this.modalReturnFocus = new Map();
     }
 
     init(engine) {
@@ -128,14 +129,30 @@
 
     closeOpenOverlayModal() {
       if (this.modals.settings && !this.modals.settings.classList.contains('hidden')) {
-        this.modals.settings.classList.add('hidden');
+        this.closeOverlayModal(this.modals.settings);
         return true;
       }
       if (this.modals.instructions && !this.modals.instructions.classList.contains('hidden')) {
-        this.modals.instructions.classList.add('hidden');
+        this.closeOverlayModal(this.modals.instructions);
         return true;
       }
       return false;
+    }
+
+    openOverlayModal(modal) {
+      if (!modal) return;
+      this.modalReturnFocus.set(modal, document.activeElement);
+      modal.classList.remove('hidden');
+      const firstControl = modal.querySelector('button:not([disabled]), input:not([disabled])');
+      if (firstControl) firstControl.focus();
+    }
+
+    closeOverlayModal(modal) {
+      if (!modal) return;
+      modal.classList.add('hidden');
+      const returnFocus = this.modalReturnFocus.get(modal);
+      this.modalReturnFocus.delete(modal);
+      if (returnFocus && returnFocus.isConnected && !returnFocus.inert) returnFocus.focus();
     }
 
     bindMenuButtons() {
@@ -164,11 +181,11 @@
       });
 
       bind('btn-instructions', () => {
-        this.modals.instructions.classList.remove('hidden');
+        this.openOverlayModal(this.modals.instructions);
       });
 
       bind('btn-menu-settings', () => {
-        this.modals.settings.classList.remove('hidden');
+        this.openOverlayModal(this.modals.settings);
       });
 
       bind('btn-menu-mute', () => this.toggleMute());
@@ -208,14 +225,14 @@
       // Pause Modal
       bind('btn-pause-resume', () => this.engine.setState(Nautilus.STATES.PLAYING));
       bind('btn-pause-restart', () => this.engine.restartLevel());
-      bind('btn-pause-settings', () => this.modals.settings.classList.remove('hidden'));
+      bind('btn-pause-settings', () => this.openOverlayModal(this.modals.settings));
       bind('btn-pause-menu', () => {
         this.transitionTo(() => this.engine.setState(Nautilus.STATES.MENU));
       });
 
       // Settings & Manual
-      bind('btn-settings-close', () => this.modals.settings.classList.add('hidden'));
-      bind('btn-instructions-close', () => this.modals.instructions.classList.add('hidden'));
+      bind('btn-settings-close', () => this.closeOverlayModal(this.modals.settings));
+      bind('btn-instructions-close', () => this.closeOverlayModal(this.modals.instructions));
 
       // Victory
       bind('btn-victory-next', () => {
