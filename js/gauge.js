@@ -98,7 +98,7 @@
       ctx.arc(0, 0, trackR, this.valToAngle(16), this.valToAngle(84));
       ctx.stroke();
 
-      // 4. Safe Operating Band Arc
+      // 4. Safe Operating Band Arc & Boundary Markers
       ctx.strokeStyle = '#00e676';
       ctx.shadowColor = '#00e676';
       ctx.shadowBlur = 12;
@@ -107,6 +107,16 @@
       ctx.arc(0, 0, trackR, this.valToAngle(sim.safeMin), this.valToAngle(sim.safeMax));
       ctx.stroke();
       ctx.shadowBlur = 0;
+
+      ctx.strokeStyle = '#b9f6ca';
+      ctx.lineWidth = 2.2 * s;
+      [sim.safeMin, sim.safeMax].forEach((bound) => {
+        const angle = this.valToAngle(bound);
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(angle) * (trackR - 8 * s), Math.sin(angle) * (trackR - 8 * s));
+        ctx.lineTo(Math.cos(angle) * (trackR + 8 * s), Math.sin(angle) * (trackR + 8 * s));
+        ctx.stroke();
+      });
 
       // 5. Tick Marks
       ctx.strokeStyle = 'rgba(230, 242, 255, 0.5)';
@@ -153,7 +163,7 @@
 
       ctx.fillStyle = '#8aa4c8';
       ctx.font = `700 ${Math.max(8, Math.round(9 * s))}px "Cascadia Code", Consolas, monospace`;
-      ctx.fillText('BAR', 0, r * 0.63);
+      ctx.fillText(`BAR • ${sim.safeMin}-${sim.safeMax}`, 0, r * 0.63);
 
       // Sync differential indicator
       if (sim.chamberDiff > 22) {
