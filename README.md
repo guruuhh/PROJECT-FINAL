@@ -53,11 +53,10 @@ You operate the fictional **G1052 Nautilus Autoclave** stationed across abyssal 
 No build step, bundler, or external dependencies are required.
 
 ### Option A: Direct Browser Launch
-Open `nautilus/index.html` directly in any modern browser (Chrome, Edge, Firefox, Safari).
+Open `index.html` directly in any modern browser (Chrome, Edge, Firefox, Safari).
 
 ### Option B: Local HTTP Server
 ```bash
-cd nautilus
 python -m http.server 8080
 ```
 Then open `http://localhost:8080` in your browser.
@@ -67,7 +66,7 @@ Then open `http://localhost:8080` in your browser.
 ## 5. Project Architecture
 
 ```text
-nautilus/
+PROJECT-FINAL/
 ├── index.html               # Semantic HTML5 shell, screens, HUD, and modals
 ├── style.css                # Abyssal CSS3 design system & responsive layouts
 ├── assets/
@@ -86,14 +85,14 @@ nautilus/
 │   ├── levels.js            # Level 1 & Level 2 configuration definitions
 │   └── ui.js                # Screen transitions, level cards, HUD, modals
 └── tests/
-    └── qa_verify.js         # Automated Node QA verification suite
+    └── qa_verify.js         # Automated Node.js QA verification suite
 ```
 
 ---
 
 ## 6. Testing & QA Report
 
-- **Syntax Verification (`node --check js/*.js`)**: All 12 JavaScript modules verified with zero syntax errors.
+- **Syntax Verification**: Check each JavaScript module with `node --check <file>` (PowerShell users can use `Get-ChildItem js\*.js | ForEach-Object { node --check $_.FullName }`).
 - **Automated Simulation Suite (`node tests/qa_verify.js`)**:
   - Verified Level 1 & Level 2 distinct configurations and unlock progression.
   - Verified safe-band pressure regulation, scoring, combo multiplier, and Level 1 tray completion.
