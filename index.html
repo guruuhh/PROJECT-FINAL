@@ -4,6 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="G1052 – Nautilus: The Abyss Protocol. Dual-chamber deep-sea autoclave pressure regulation game." />
+  <meta name="theme-color" content="#030812" />
+  <meta name="color-scheme" content="dark" />
   <title>G1052 – NAUTILUS: THE ABYSS PROTOCOL</title>
   <link rel="icon" type="image/svg+xml" href="assets/nautilus-emblem.svg" />
   <link rel="stylesheet" href="style.css" />
@@ -11,6 +14,11 @@
 
 <body>
   <div id="app-shell">
+    <noscript>
+      <div class="noscript-banner">
+        JavaScript is required to run G1052 – Nautilus: The Abyss Protocol. Please enable JavaScript and reload.
+      </div>
+    </noscript>
     <!-- Persistent Ambient & Game Canvas -->
     <canvas id="game-canvas" aria-label="Nautilus Abyssal Autoclave Simulation"></canvas>
 
@@ -26,10 +34,10 @@
         <div class="boot-code">UNIT G1052 // ABYSSAL TRENCH SECTOR 7</div>
         <h1 class="boot-title">NAUTILUS</h1>
         <p class="boot-subtitle">THE ABYSS PROTOCOL</p>
-        <div class="boot-bar-track">
+        <div class="boot-bar-track" role="progressbar" aria-label="System calibration progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
           <div id="boot-bar-fill" class="boot-bar-fill"></div>
         </div>
-        <div id="boot-status" class="boot-status">CALIBRATING BALLAST SENSORS...</div>
+        <div id="boot-status" class="boot-status" role="status" aria-live="polite">CALIBRATING BALLAST SENSORS...</div>
       </div>
     </section>
 
@@ -111,8 +119,8 @@
         </div>
 
         <div class="hud-cluster hud-center">
-          <div id="hud-alert-banner" class="alert-banner hidden">
-            <span class="alert-icon">⚠</span>
+          <div id="hud-alert-banner" class="alert-banner hidden" role="alert" aria-live="assertive">
+            <span class="alert-icon" aria-hidden="true">⚠</span>
             <span id="hud-alert-text">PRESSURE CRITICAL</span>
           </div>
         </div>
@@ -136,7 +144,7 @@
       </header>
 
       <!-- Contextual Hint Banner (Level 1 onboarding & Level 2 alerts) -->
-      <div id="hud-hint" class="hud-hint hidden">
+      <div id="hud-hint" class="hud-hint hidden" role="status" aria-live="polite">
         <span class="hint-tag">BRIDGE COMMS</span>
         <span id="hud-hint-text">Open Intake Valves to pressurize chambers into the green Safe Band.</span>
       </div>
