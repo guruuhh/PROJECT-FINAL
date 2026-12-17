@@ -13,6 +13,7 @@
       this.hintTimeout = null;
       this.screens = {};
       this.modals = {};
+      this.pauseReturnFocus = null;
     }
 
     init(engine) {
@@ -78,7 +79,18 @@
         const el = this.screens[key];
         if (!el) return;
         el.classList.toggle('active', key === targetKey);
+        const inactive = key !== targetKey || (state === STATES.PAUSED && key === STATES.PLAYING);
+        el.inert = inactive;
+        el.setAttribute('aria-hidden', String(inactive));
       });
+
+      if (state === STATES.PAUSED) {
+        this.pauseReturnFocus = document.activeElement;
+        document.getElementById('btn-pause-resume').focus();
+      } else if (state === STATES.PLAYING && this.pauseReturnFocus) {
+        this.pauseReturnFocus.focus();
+        this.pauseReturnFocus = null;
+      }
 
       if (state === STATES.LEVELS) {
         this.renderLevelCards();
