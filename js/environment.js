@@ -81,6 +81,7 @@
     }
 
     update(dt, levelIndex) {
+      if (!Number.isFinite(dt) || dt <= 0) return;
       this.levelTheme = levelIndex || 0;
 
       for (const m of this.motes) {

@@ -83,6 +83,7 @@
     }
 
     update(dt) {
+      if (!Number.isFinite(dt) || dt <= 0) return;
       for (let i = this.particles.length - 1; i >= 0; i--) {
         const p = this.particles[i];
         p.life += dt;

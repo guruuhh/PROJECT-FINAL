@@ -231,8 +231,9 @@
     }
 
     completeLevel() {
-      const sim = Nautilus.Simulation.state;
+      const sim = Nautilus.Simulation ? Nautilus.Simulation.state : null;
       const trays = Nautilus.Trays;
+      if (!sim || !trays) return;
       const finalScore = Math.floor(sim.score + sim.stabilityBonus);
       const rating = sim.stabilityRating || 'A-RANK';
 

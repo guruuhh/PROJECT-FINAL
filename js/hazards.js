@@ -27,6 +27,7 @@
     }
 
     update(dt, engine) {
+      if (!Number.isFinite(dt) || dt <= 0) return;
       if (!this.enabled || this.mode === 'none') return;
 
       const metrics = engine.getLayoutMetrics();

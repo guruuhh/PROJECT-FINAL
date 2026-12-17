@@ -34,6 +34,7 @@
     }
 
     update(dt) {
+      if (!Number.isFinite(dt) || dt <= 0) return;
       const sim = Nautilus.Simulation ? Nautilus.Simulation.state : null;
       const speed = sim ? 0.6 + (sim.centralPressure / 100) * 2.2 : 0.8;
       this.gearAngle += dt * speed;

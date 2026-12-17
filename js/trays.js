@@ -18,12 +18,14 @@
     }
 
     reset(levelDef) {
+      if (!levelDef || typeof levelDef !== 'object') return false;
       this.completedCount = 0;
       this.totalTarget = levelDef.trayTarget || 4;
       this.trayDuration = levelDef.trayDuration || 9.5;
       this.alphaTray = { progress: 0, flash: 0, id: 1 };
       this.betaTray = { progress: 0, flash: 0, id: 2 };
       this.nextId = 3;
+      return true;
     }
 
     update(dt, engine) {

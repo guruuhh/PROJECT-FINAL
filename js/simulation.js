@@ -52,6 +52,7 @@
     }
 
     reset(levelDef) {
+      if (!levelDef || typeof levelDef !== 'object') return false;
       this.levelDef = levelDef;
       const p = levelDef.initialPressure || 50;
       this.state = {
@@ -82,6 +83,7 @@
         alphaThermal: 0,
         betaThermal: 0
       };
+      return true;
     }
 
     applyHazardImpulse(target, delta) {

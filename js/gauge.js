@@ -24,6 +24,7 @@
     layout() {}
 
     update(dt) {
+      if (!Number.isFinite(dt) || dt <= 0) return;
       const target = Nautilus.Simulation ? Nautilus.Simulation.state.centralPressure : 50;
       // Spring-damper needle physics
       const stiffness = 85;
