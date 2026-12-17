@@ -77,10 +77,19 @@
         const raw = localStorage.getItem('nautilus_g1052_progress');
         if (raw) {
           const parsed = JSON.parse(raw);
+          const levelCount = Nautilus.Levels ? Nautilus.Levels.count() : 1;
+          const bestScores = {};
+          const ratings = {};
+          for (let level = 1; level <= levelCount; level++) {
+            const score = parsed.bestScores && parsed.bestScores[level];
+            const rating = parsed.ratings && parsed.ratings[level];
+            if (Number.isFinite(score) && score >= 0) bestScores[level] = Math.floor(score);
+            if (['S-RANK', 'A-RANK', 'B-RANK'].includes(rating)) ratings[level] = rating;
+          }
           return {
-            unlockedLevel: Math.max(1, parsed.unlockedLevel || 1),
-            bestScores: parsed.bestScores || {},
-            ratings: parsed.ratings || {}
+            unlockedLevel: Math.max(1, Math.min(levelCount, Number.isInteger(parsed.unlockedLevel) ? parsed.unlockedLevel : 1)),
+            bestScores,
+            ratings
           };
         }
       } catch (err) {
