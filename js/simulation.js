@@ -7,6 +7,17 @@
 
   const Nautilus = (global.Nautilus = global.Nautilus || {});
 
+  const CRITICAL_HIGH_BAR = 88;
+  const CRITICAL_LOW_BAR = 12;
+  const HAZARD_MIN_BAR = 2;
+  const HAZARD_MAX_BAR = 98;
+  const SYNC_DIFF_THRESHOLD = 18;
+  const MAX_COMBO = 4.0;
+
+  function clamp(val, min, max) {
+    return Math.max(min, Math.min(max, val));
+  }
+
   class AutoclaveSimulation {
     constructor() {
       this.state = {
@@ -73,14 +84,14 @@
 
     applyHazardImpulse(target, delta) {
       if (target === 'alpha') {
-        this.state.alphaPressure = Math.max(2, Math.min(98, this.state.alphaPressure + delta));
+        this.state.alphaPressure = clamp(this.state.alphaPressure + delta, HAZARD_MIN_BAR, HAZARD_MAX_BAR);
         this.state.alphaThermal = 1.0;
       } else if (target === 'beta') {
-        this.state.betaPressure = Math.max(2, Math.min(98, this.state.betaPressure + delta));
+        this.state.betaPressure = clamp(this.state.betaPressure + delta, HAZARD_MIN_BAR, HAZARD_MAX_BAR);
         this.state.betaThermal = 1.0;
       } else {
-        this.state.alphaPressure = Math.max(2, Math.min(98, this.state.alphaPressure + delta * 0.6));
-        this.state.betaPressure = Math.max(2, Math.min(98, this.state.betaPressure + delta * 0.6));
+        this.state.alphaPressure = clamp(this.state.alphaPressure + delta * 0.6, HAZARD_MIN_BAR, HAZARD_MAX_BAR);
+        this.state.betaPressure = clamp(this.state.betaPressure + delta * 0.6, HAZARD_MIN_BAR, HAZARD_MAX_BAR);
         this.state.alphaThermal = 0.85;
         this.state.betaThermal = 0.85;
       }
@@ -127,8 +138,8 @@
       s.betaPressure += transfer;
 
       // Clamp pressures
-      s.alphaPressure = Math.max(0, Math.min(100, s.alphaPressure));
-      s.betaPressure = Math.max(0, Math.min(100, s.betaPressure));
+      s.alphaPressure = clamp(s.alphaPressure, 0, 100);
+      s.betaPressure = clamp(s.betaPressure, 0, 100);
 
       s.chamberDiff = Math.abs(s.alphaPressure - s.betaPressure);
       s.centralPressure = (s.alphaPressure + s.betaPressure) * 0.5;
@@ -137,16 +148,16 @@
       s.inSafeBand = s.centralPressure >= s.safeMin && s.centralPressure <= s.safeMax;
       if (s.inSafeBand) {
         s.timeInBand += dt;
-        const syncFactor = s.chamberDiff < 18 ? 1.25 : 0.85;
-        s.combo = Math.min(4.0, s.combo + dt * 0.14 * syncFactor);
+        const syncFactor = s.chamberDiff < SYNC_DIFF_THRESHOLD ? 1.25 : 0.85;
+        s.combo = Math.min(MAX_COMBO, s.combo + dt * 0.14 * syncFactor);
         s.score += dt * 45 * s.combo;
       } else {
         s.combo = Math.max(1.0, s.combo - dt * 0.35);
       }
 
       // 6. Critical Breach Detection
-      const isHighDanger = s.centralPressure >= 88;
-      const isLowDanger = s.centralPressure <= 12;
+      const isHighDanger = s.centralPressure >= CRITICAL_HIGH_BAR;
+      const isLowDanger = s.centralPressure <= CRITICAL_LOW_BAR;
       s.isCritical = isHighDanger || isLowDanger;
 
       if (s.isCritical) {
