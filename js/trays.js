@@ -28,7 +28,7 @@
 
     update(dt, engine) {
       const sim = Nautilus.Simulation ? Nautilus.Simulation.state : null;
-      if (!sim) return;
+      if (!sim || !Number.isFinite(dt) || dt <= 0) return;
 
       this.alphaTray.flash = Math.max(0, this.alphaTray.flash - dt * 2.4);
       this.betaTray.flash = Math.max(0, this.betaTray.flash - dt * 2.4);
