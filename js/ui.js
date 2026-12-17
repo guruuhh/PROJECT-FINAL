@@ -42,6 +42,7 @@
 
     runBootSequence(onDone) {
       const fill = document.getElementById('boot-bar-fill');
+      const progress = document.querySelector('.boot-bar-track[role="progressbar"]');
       const status = document.getElementById('boot-status');
       const steps = [
         { pct: 30, text: 'PRESSURIZING CHAMBER ALPHA & BETA...' },
@@ -56,6 +57,7 @@
           return;
         }
         if (fill) fill.style.width = `${steps[i].pct}%`;
+        if (progress) progress.setAttribute('aria-valuenow', String(steps[i].pct));
         if (status) status.textContent = steps[i].text;
         i++;
         setTimeout(tick, 240);
