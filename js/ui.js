@@ -39,7 +39,35 @@
       this.bindHUDButtons();
       this.bindModalButtons();
       this.bindDockValves();
+      this.bindModalFocusTrap();
       this.syncSettingsUI();
+    }
+
+    bindModalFocusTrap() {
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Tab') return;
+        const openModals = document.querySelectorAll('.modal-overlay:not(.hidden)');
+        const modal = openModals[openModals.length - 1];
+        if (!modal) return;
+
+        const controls = Array.from(modal.querySelectorAll(
+          'button:not([disabled]), input:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+        )).filter((control) => !control.inert && control.getAttribute('aria-hidden') !== 'true');
+        if (controls.length === 0) {
+          event.preventDefault();
+          return;
+        }
+
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+          event.preventDefault();
+          first.focus();
+        }
+      });
     }
 
     runBootSequence(onDone) {
