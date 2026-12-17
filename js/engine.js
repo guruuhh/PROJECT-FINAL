@@ -274,8 +274,16 @@
       window.addEventListener('keydown', (e) => {
         const key = e.key.toLowerCase();
 
+        if (key === 'escape' && Nautilus.UI && Nautilus.UI.closeOpenOverlayModal()) {
+          return;
+        }
+
         if (key === 'm') {
           if (Nautilus.UI) Nautilus.UI.toggleMute();
+          return;
+        }
+
+        if (Nautilus.UI && Nautilus.UI.hasOpenOverlayModal()) {
           return;
         }
 

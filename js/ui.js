@@ -102,6 +102,24 @@
       if (Nautilus.Audio) Nautilus.Audio.playClick();
     }
 
+    hasOpenOverlayModal() {
+      const settingsOpen = this.modals.settings && !this.modals.settings.classList.contains('hidden');
+      const instructionsOpen = this.modals.instructions && !this.modals.instructions.classList.contains('hidden');
+      return !!(settingsOpen || instructionsOpen);
+    }
+
+    closeOpenOverlayModal() {
+      if (this.modals.settings && !this.modals.settings.classList.contains('hidden')) {
+        this.modals.settings.classList.add('hidden');
+        return true;
+      }
+      if (this.modals.instructions && !this.modals.instructions.classList.contains('hidden')) {
+        this.modals.instructions.classList.add('hidden');
+        return true;
+      }
+      return false;
+    }
+
     bindMenuButtons() {
       const bind = (id, handler) => {
         const el = document.getElementById(id);
