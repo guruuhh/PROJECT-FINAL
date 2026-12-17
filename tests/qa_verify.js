@@ -136,6 +136,12 @@ assert.strictEqual(Nautilus.Simulation.state.alphaPressure, beforeAlpha + 17, 'I
 assert.strictEqual(Nautilus.Simulation.state.betaPressure, beforeBeta, 'Single-node impulses must leave the other chamber unchanged');
 Nautilus.Simulation.applyHazardImpulse('alpha', 200);
 assert.strictEqual(Nautilus.Simulation.state.alphaPressure, 98, 'Hazard impulses must remain inside structural pressure limits');
+Nautilus.Simulation.reset(l4);
+const beforeCombinedAlpha = Nautilus.Simulation.state.alphaPressure;
+const beforeCombinedBeta = Nautilus.Simulation.state.betaPressure;
+Nautilus.Simulation.applyHazardImpulse('both', 10);
+assert.strictEqual(Nautilus.Simulation.state.alphaPressure, beforeCombinedAlpha + 6, 'Combined impulses must affect Alpha at the configured ratio');
+assert.strictEqual(Nautilus.Simulation.state.betaPressure, beforeCombinedBeta + 6, 'Combined impulses must affect Beta at the configured ratio');
 
 // 5. Verify HTML/DOM IDs and Script/Asset Paths
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
