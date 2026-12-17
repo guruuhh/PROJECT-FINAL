@@ -233,6 +233,7 @@
           this.engine.settings.volume = v;
           if (volVal) volVal.textContent = `${e.target.value}%`;
           if (Nautilus.Audio) Nautilus.Audio.setVolume(v);
+          this.engine.saveSettings();
         });
       }
 
@@ -245,6 +246,7 @@
       if (shakeToggle) {
         shakeToggle.addEventListener('change', (e) => {
           this.engine.settings.screenShake = e.target.checked;
+          this.engine.saveSettings();
         });
       }
 
@@ -254,6 +256,7 @@
           if (!e.target.checked) {
             document.getElementById('hud-hint').classList.add('hidden');
           }
+          this.engine.saveSettings();
         });
       }
     }
@@ -290,6 +293,7 @@
     setMuted(muted) {
       this.engine.settings.muted = !!muted;
       if (Nautilus.Audio) Nautilus.Audio.setMuted(muted);
+      this.engine.saveSettings();
       this.syncSettingsUI();
     }
 
@@ -306,6 +310,18 @@
 
       const muteToggle = document.getElementById('setting-mute');
       if (muteToggle) muteToggle.checked = muted;
+
+      const volPct = Math.round((this.engine.settings.volume ?? 0.7) * 100);
+      const volSlider = document.getElementById('setting-volume');
+      const volVal = document.getElementById('setting-volume-val');
+      if (volSlider) volSlider.value = String(volPct);
+      if (volVal) volVal.textContent = `${volPct}%`;
+
+      const shakeToggle = document.getElementById('setting-shake');
+      if (shakeToggle) shakeToggle.checked = !!this.engine.settings.screenShake;
+
+      const hintsToggle = document.getElementById('setting-hints');
+      if (hintsToggle) hintsToggle.checked = !!this.engine.settings.hints;
     }
 
     renderLevelCards() {

@@ -33,16 +33,43 @@
       this.shakeTime = 0;
       this.shakeMagnitude = 0;
 
-      this.settings = {
+      this.settings = this.loadSettings();
+
+      this.progress = this.loadProgress();
+      this.activeLevelIndex = 0;
+      this.rafId = null;
+    }
+
+    loadSettings() {
+      const defaults = {
         volume: 0.7,
         muted: false,
         screenShake: true,
         hints: true
       };
+      try {
+        const raw = localStorage.getItem('nautilus_g1052_settings');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            volume: typeof parsed.volume === 'number' ? Math.max(0, Math.min(1, parsed.volume)) : defaults.volume,
+            muted: typeof parsed.muted === 'boolean' ? parsed.muted : defaults.muted,
+            screenShake: typeof parsed.screenShake === 'boolean' ? parsed.screenShake : defaults.screenShake,
+            hints: typeof parsed.hints === 'boolean' ? parsed.hints : defaults.hints
+          };
+        }
+      } catch (err) {
+        // Fallback to defaults if storage is unavailable
+      }
+      return defaults;
+    }
 
-      this.progress = this.loadProgress();
-      this.activeLevelIndex = 0;
-      this.rafId = null;
+    saveSettings() {
+      try {
+        localStorage.setItem('nautilus_g1052_settings', JSON.stringify(this.settings));
+      } catch (err) {
+        // Ignore storage quota errors
+      }
     }
 
     loadProgress() {
