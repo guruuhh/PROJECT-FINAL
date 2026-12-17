@@ -155,6 +155,9 @@
     }
 
     setState(newState) {
+      if (newState !== STATES.PLAYING && Nautilus.Valves) {
+        Nautilus.Valves.reset();
+      }
       this.state = newState;
       if (Nautilus.UI) Nautilus.UI.syncScreen(newState);
 
@@ -295,7 +298,9 @@
         if (Nautilus.Valves) Nautilus.Valves.reset();
       });
       document.addEventListener('visibilitychange', () => {
-        if (document.hidden && Nautilus.Valves) Nautilus.Valves.reset();
+        if (document.hidden && this.state === STATES.PLAYING) {
+          this.setState(STATES.PAUSED);
+        }
       });
     }
 
