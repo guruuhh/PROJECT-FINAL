@@ -81,8 +81,8 @@ PROJECT-FINAL/
 │   ├── gauge.js             # Spring-damped central pressure gauge
 │   ├── simulation.js        # Pressure physics, safe-band, combo, breach logic
 │   ├── trays.js             # Sealed tray sterilization & completion triggers
-│   ├── hazards.js           # Level 2 moving Leviathan hazards & telegraphs
-│   ├── levels.js            # Level 1 & Level 2 configuration definitions
+│   ├── hazards.js           # Hydrothermal vents and Leviathan hazards
+│   ├── levels.js            # All four sector configuration definitions
 │   └── ui.js                # Screen transitions, level cards, HUD, modals
 └── tests/
     └── qa_verify.js         # Automated Node.js QA verification suite
