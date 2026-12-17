@@ -242,6 +242,8 @@
           traysDone: trays.completedCount,
           traysTotal: trays.totalTarget,
           rating,
+          peakCombo: sim.peakCombo || 1,
+          elapsedSeconds: Math.round(sim.totalTime || 0),
           hasNext: this.activeLevelIndex + 1 < Nautilus.Levels.count()
         });
       }

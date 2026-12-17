@@ -39,6 +39,7 @@
         alertText: '',
         score: 0,
         combo: 1.0,
+        peakCombo: 1.0,
         safeTimeRatio: 1.0,
         totalTime: 0,
         timeInBand: 0,
@@ -72,6 +73,7 @@
         alertText: '',
         score: 0,
         combo: 1.0,
+        peakCombo: 1.0,
         safeTimeRatio: 1.0,
         totalTime: 0,
         timeInBand: 0,
@@ -150,6 +152,7 @@
         s.timeInBand += dt;
         const syncFactor = s.chamberDiff < SYNC_DIFF_THRESHOLD ? 1.25 : 0.85;
         s.combo = Math.min(MAX_COMBO, s.combo + dt * 0.14 * syncFactor);
+        s.peakCombo = Math.max(s.peakCombo, s.combo);
         s.score += dt * 45 * s.combo;
       } else {
         s.combo = Math.max(1.0, s.combo - dt * 0.35);

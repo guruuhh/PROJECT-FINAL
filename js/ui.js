@@ -428,6 +428,11 @@
       document.getElementById('victory-trays').textContent = `${data.traysDone} / ${data.traysTotal}`;
       document.getElementById('victory-rating').textContent = data.rating;
 
+      const subtitle = document.getElementById('victory-subtitle');
+      if (subtitle && typeof data.peakCombo === 'number') {
+        subtitle.textContent = `All bio-trays sterilized in ${data.elapsedSeconds || 0}s (Peak Multiplier x${data.peakCombo.toFixed(1)}).`;
+      }
+
       const nextBtn = document.getElementById('btn-victory-next');
       if (nextBtn) {
         nextBtn.classList.toggle('hidden', !data.hasNext);
