@@ -34,6 +34,7 @@
         this.activeValves[k] = false;
       }
       this.activePointers.clear();
+      this.hoveredValve = null;
       this.syncDockButtons();
     }
 
@@ -43,9 +44,11 @@
 
     setValveState(id, isActive) {
       if (!(id in this.activeValves)) return;
+      const next = !!isActive;
       const wasActive = this.activeValves[id];
-      this.activeValves[id] = !!isActive;
-      if (isActive && !wasActive && Nautilus.Audio) {
+      if (next === wasActive) return;
+      this.activeValves[id] = next;
+      if (next && Nautilus.Audio) {
         const mode = id.endsWith('-in') ? 'intake' : id === 'equalize' ? 'sync' : 'vent';
         Nautilus.Audio.playValve(mode);
       }

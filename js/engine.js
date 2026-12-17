@@ -301,6 +301,7 @@
 
     bindKeyboard() {
       window.addEventListener('keydown', (e) => {
+        if (e.repeat) return;
         const key = e.key.toLowerCase();
 
         if (key === 'escape' && Nautilus.UI && Nautilus.UI.closeOpenOverlayModal()) {
