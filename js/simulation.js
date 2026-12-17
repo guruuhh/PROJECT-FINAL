@@ -85,6 +85,7 @@
     }
 
     applyHazardImpulse(target, delta) {
+      if (!Number.isFinite(delta) || !['alpha', 'beta', 'both'].includes(target)) return;
       if (target === 'alpha') {
         this.state.alphaPressure = clamp(this.state.alphaPressure + delta, HAZARD_MIN_BAR, HAZARD_MAX_BAR);
         this.state.alphaThermal = 1.0;

@@ -118,6 +118,13 @@ Nautilus.Simulation.reset(l4);
 const beforeAlpha = Nautilus.Simulation.state.alphaPressure;
 Nautilus.Simulation.applyHazardImpulse('alpha', 17);
 assert.strictEqual(Nautilus.Simulation.state.alphaPressure, beforeAlpha + 17, 'Hazard impulse must shift chamber pressure');
+const beforeBeta = Nautilus.Simulation.state.betaPressure;
+Nautilus.Simulation.applyHazardImpulse('alpha', NaN);
+Nautilus.Simulation.applyHazardImpulse('unknown', 10);
+assert.strictEqual(Nautilus.Simulation.state.alphaPressure, beforeAlpha + 17, 'Invalid hazard impulses must not corrupt pressure');
+assert.strictEqual(Nautilus.Simulation.state.betaPressure, beforeBeta, 'Single-node impulses must leave the other chamber unchanged');
+Nautilus.Simulation.applyHazardImpulse('alpha', 200);
+assert.strictEqual(Nautilus.Simulation.state.alphaPressure, 98, 'Hazard impulses must remain inside structural pressure limits');
 
 // 5. Verify HTML/DOM IDs and Script/Asset Paths
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
