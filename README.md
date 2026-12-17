@@ -46,6 +46,8 @@ You operate the fictional **G1052 Nautilus Autoclave** stationed across abyssal 
 | **Restart Sector** | `R` | Top-right `↻` HUD button |
 | **Mute / Unmute Audio** | `M` | Top-right `🔊` button |
 
+The protocol pauses automatically when its browser tab is hidden. Pausing also releases any held valve controls.
+
 ---
 
 ## 4. Setup & Running Locally
