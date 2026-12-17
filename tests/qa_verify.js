@@ -59,6 +59,9 @@ const mockEngine = {
 
 // 1. Verify Level Definitions (4 progressive levels)
 assert.strictEqual(Nautilus.Levels.count(), 4, 'Should have 4 levels');
+assert.strictEqual(Nautilus.Levels.get(-1), null, 'Negative level indices should be rejected');
+assert.strictEqual(Nautilus.Levels.get(4), null, 'Out-of-range level indices should be rejected');
+assert.strictEqual(Nautilus.Levels.get(1.5), null, 'Fractional level indices should be rejected');
 const l1 = Nautilus.Levels.get(0);
 const l2 = Nautilus.Levels.get(1);
 const l3 = Nautilus.Levels.get(2);

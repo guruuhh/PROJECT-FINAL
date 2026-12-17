@@ -133,7 +133,9 @@
       return LEVELS.length;
     },
     get(index) {
-      return LEVELS[index] || LEVELS[0];
+      return Number.isInteger(index) && index >= 0 && index < LEVELS.length
+        ? LEVELS[index]
+        : null;
     }
   };
 })(window);
