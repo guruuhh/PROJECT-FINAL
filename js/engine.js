@@ -183,9 +183,9 @@
     }
 
     startLevel(levelIndex) {
-      this.activeLevelIndex = levelIndex;
       const levelDef = Nautilus.Levels ? Nautilus.Levels.get(levelIndex) : null;
-      if (!levelDef) return;
+      if (!levelDef) return false;
+      this.activeLevelIndex = levelIndex;
 
       if (Nautilus.Particles) Nautilus.Particles.clear();
       if (Nautilus.Hazards) Nautilus.Hazards.reset(levelDef);
@@ -202,6 +202,7 @@
 
       if (Nautilus.Audio) Nautilus.Audio.playTransition();
       this.setState(STATES.PLAYING);
+      return true;
     }
 
     restartLevel() {
