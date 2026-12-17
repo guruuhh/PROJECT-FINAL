@@ -41,6 +41,7 @@
       this.bindDockValves();
       this.bindModalFocusTrap();
       this.syncSettingsUI();
+      this.syncScreen(Nautilus.STATES.BOOT);
     }
 
     bindModalFocusTrap() {
