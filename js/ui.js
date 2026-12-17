@@ -88,7 +88,11 @@
         this.pauseReturnFocus = document.activeElement;
         document.getElementById('btn-pause-resume').focus();
       } else if (state === STATES.PLAYING && this.pauseReturnFocus) {
-        this.pauseReturnFocus.focus();
+        if (this.pauseReturnFocus.isConnected && !this.pauseReturnFocus.inert) {
+          this.pauseReturnFocus.focus();
+        }
+        this.pauseReturnFocus = null;
+      } else if (state !== STATES.PAUSED) {
         this.pauseReturnFocus = null;
       }
 
